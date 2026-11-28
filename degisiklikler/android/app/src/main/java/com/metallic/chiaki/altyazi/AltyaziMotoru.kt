@@ -44,6 +44,7 @@ class AltyaziMotoru(
 		/** Görüntü yokken tekrar deneme aralığı */
 		private const val BEKLE_MS = 500L
 		private const val DURUM_ARALIGI_MS = 2000L
+		private const val BEKCI_MS = 3000L
 	}
 
 	private val okumaIsi = HandlerThread("altyazi-okuma").also { it.start() }
@@ -69,6 +70,8 @@ class AltyaziMotoru(
 	private var bosKare = 0
 	private var sonDurumZamani = 0L
 	private var sonHataZamani = 0L
+	/** Döngünün son ilerlediği an: PixelCopy hiç cevap vermezse döngü bekçi tarafından yeniden başlatılır */
+	@Volatile private var sonAdim = 0L
 
 	fun kaynakAyarla(view: SurfaceView?, genislik: Int, yukseklik: Int)
 	{
@@ -85,13 +88,16 @@ class AltyaziMotoru(
 		if(calisiyor || kapandi)
 			return
 		calisiyor = true
+		sonAdim = SystemClock.uptimeMillis()
 		handler.post(dongu)
+		handler.postDelayed(bekci, BEKCI_MS)
 	}
 
 	fun durdur()
 	{
 		calisiyor = false
 		handler.removeCallbacks(dongu)
+		handler.removeCallbacks(bekci)
 		handler.post {
 			isleyici.sifirla()
 			sonImza = null
@@ -118,6 +124,24 @@ class AltyaziMotoru(
 		}
 	}
 
+	/** Görüntü yüzeyi kopya sırasında yok olursa PixelCopy cevap vermeyebilir: döngü takılmasın */
+	private val bekci = object: Runnable
+	{
+		override fun run()
+		{
+			if(!calisiyor)
+				return
+			if(SystemClock.uptimeMillis() - sonAdim > BEKCI_MS)
+			{
+				Log.w(TAG, "Okuma döngüsü takıldı, yeniden başlatılıyor")
+				handler.removeCallbacks(dongu)
+				sonAdim = SystemClock.uptimeMillis()
+				handler.post(dongu)
+			}
+			handler.postDelayed(this, BEKCI_MS)
+		}
+	}
+
 	private val dongu = object: Runnable
 	{
 		override fun run()
@@ -125,6 +149,7 @@ class AltyaziMotoru(
 			if(!calisiyor)
 				return
 			val baslangic = SystemClock.uptimeMillis()
+			sonAdim = baslangic
 			val view = kaynak
 			val surface = view?.holder?.surface
 			if(view == null || surface == null || !surface.isValid)
@@ -162,6 +187,7 @@ class AltyaziMotoru(
 	{
 		if(!calisiyor)
 			return
+		sonAdim = SystemClock.uptimeMillis()
 		if(sonuc == PixelCopy.SUCCESS)
 		{
 			try

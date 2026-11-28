@@ -83,44 +83,59 @@ class Cevirmen(private val dosya: File)
 		{
 			if(kapandi)
 				return
-			isci.execute {
-				try
-				{
-					val tr = temizle(cevir(onar(metin)))
-					if(tr.isNotEmpty())
-					{
-						synchronized(onbellek) {
-							onbellek[metin] = tr
-							bekleyen.remove(metin)
-							hatali.remove(metin)
-						}
-						degisti = true
-						cevrilenSayisi++
-						sonHata = null
-						geldi(metin, tr)
-					}
-					else
-						throw IllegalStateException("boş çeviri")
-				}
-				catch(e: Exception)
-				{
-					Log.w(TAG, "Çevrilemedi: $metin", e)
-					sonHata = "Çeviri yapılamadı (internet bağlantısını kontrol et)"
-					synchronized(onbellek) {
-						bekleyen.remove(metin)
-						hatali[metin] = System.currentTimeMillis() + HATA_BEKLEME_MS
-					}
-				}
-				if(degisti && System.currentTimeMillis() - sonKayit >= KAYIT_ARALIGI_MS)
-					kaydet()
+			try
+			{
+				isci.execute { cevirIsi(metin, geldi) }
+			}
+			catch(e: java.util.concurrent.RejectedExecutionException)
+			{
+				return // kapanıyor
 			}
 		}
 	}
 
+	private fun cevirIsi(metin: String, geldi: (String, String) -> Unit)
+	{
+		try
+		{
+			val tr = temizle(cevir(onar(metin)))
+			if(tr.isEmpty())
+				throw IllegalStateException("boş çeviri")
+			synchronized(onbellek) {
+				onbellek[metin] = tr
+				bekleyen.remove(metin)
+				hatali.remove(metin)
+			}
+			degisti = true
+			cevrilenSayisi++
+			sonHata = null
+			geldi(metin, tr)
+		}
+		catch(e: Exception)
+		{
+			Log.w(TAG, "Çevrilemedi: $metin", e)
+			sonHata = "Çeviri yapılamadı (internet bağlantısını kontrol et)"
+			synchronized(onbellek) {
+				bekleyen.remove(metin)
+				hatali[metin] = System.currentTimeMillis() + HATA_BEKLEME_MS
+			}
+		}
+		if(degisti && System.currentTimeMillis() - sonKayit >= KAYIT_ARALIGI_MS)
+			kaydet()
+	}
+
 	fun kapat()
 	{
+		if(kapandi)
+			return
 		kapandi = true
-		isci.execute { kaydet() }
+		try
+		{
+			isci.execute { kaydet() }
+		}
+		catch(e: java.util.concurrent.RejectedExecutionException)
+		{
+		}
 		isci.shutdown()
 	}
 
