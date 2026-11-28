@@ -28,8 +28,12 @@ Mod istendiği an değiştirilebilir: ekrana **uzun bas** → *Türkçe nerede*.
 1. Telefonun tarayıcısında şu linki aç, APK iner:
    **https://github.com/mesutblge/ps5-altyazi-telefon/releases/latest/download/PS5-Turkce-Altyazi-Telefon.apk**
    (ya da bu sayfada sağdaki **Releases** → en üstteki sürüm → `PS5-Turkce-Altyazi-Telefon.apk`).
-2. İnen dosyaya dokun. "Bilinmeyen uygulamaları yükle" izni sorarsa tarayıcıya izin ver ve **Yükle**'ye bas.
-   Play Protect uyarı verirse **Ayrıntılar → Yine de yükle**.
+   Chrome "bu dosya zararlı olabilir" derse **Yine de indir**'e bas.
+2. İnen dosyaya dokun (bildirimden ya da *Dosyalarım → İndirilenler*). "Bilinmeyen uygulamaları yükle" izni
+   sorarsa **Ayarlar → Bu kaynağa izin ver**'i aç, geri dönüp **Yükle**'ye bas.
+   - Samsung'un **Otomatik Engelleyici**'si (Auto Blocker) engellerse: *Ayarlar → Güvenlik ve gizlilik →
+     Otomatik Engelleyici*'yi kapat. Kurduktan sonra tekrar açabilirsin.
+   - Play Protect uyarı verirse **Ayrıntılar → Yine de yükle**.
 3. Güncelleme çıkınca aynı linkten indirip üstüne kurman yeterli; ayarlar ve kayıt silinmez.
 
 ## 2. PS5 ayarı (bir kez)
@@ -64,8 +68,9 @@ Mod istendiği an değiştirilebilir: ekrana **uzun bas** → *Türkçe nerede*.
 2. Uygulamada PS5'e bağlan, ekrana uzun bas → *Türkçe nerede* → **Telefon ekranında**.
 3. Telefonu şarja takıp TV'nin önüne/altına koy. Sağ üstteki **A− / A+** ile yazı boyunu ayarla.
 
-**Ayarlar:** Yayın açıkken ekrana **uzun bas**. Kablo modunda yazı boyu ve kutuların yeri (yukarı/aşağı),
-telefon modunda yazı boyu, İngilizcesini de gösterme ve telefonda ses ayarları buradadır.
+**Ayarlar:** Yayın açıkken ekrana **iki kez dokun**, sağ üstte **Türkçe altyazı** düğmesi çıkar (DeX'te fareyi
+oynatınca da çıkar). Ekrana **uzun basmak** da aynı menüyü açar. Kablo modunda yazı boyu ve kutuların yeri
+(yukarı/aşağı), telefon modunda yazı boyu, İngilizcesini de gösterme ve telefonda ses ayarları buradadır.
 
 ## Sorun giderme
 
@@ -82,6 +87,9 @@ telefon modunda yazı boyu, İngilizcesini de gösterme ve telefonda ses ayarlar
 
 ## Nasıl yapıldı
 
+- Her derlemede GitHub'daki sanal bir Android telefonda deneme yapılır (`cihaz-testi`): sahte bir oyun
+  karesine İngilizce altyazı ve görev yazısı çizilir; uygulama yazıyı okuyup Türkçeye çevirebiliyor ve
+  çökmeden çizebiliyor mu diye bakılır.
 - Uygulama açık kaynak **[Momiji](https://github.com/yazanj082/momiji)** (PS5 Remote Play istemcisi)
   üzerine kuruludur. Momiji de [Chiaki](https://git.sr.ht/~thestr4ng3r/chiaki) ve
   [chiaki-ng](https://github.com/streetpea/chiaki-ng) üzerine kurulmuştur. Emeği geçenlere teşekkürler.
