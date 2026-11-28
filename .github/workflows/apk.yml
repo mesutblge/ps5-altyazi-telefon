@@ -1,0 +1,108 @@
+name: APK derle
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "README.md"
+      - "testler/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apk-derle
+  cancel-in-progress: true
+
+jobs:
+  derle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      # Uygulamanın temeli: Momiji (açık kaynak PS5 Remote Play, AGPL-3.0), bu sürümü
+      MOMIJI_REPO: https://github.com/yazanj082/momiji.git
+      MOMIJI_SURUM: 126bb0da0851a6260237cc8fc0b39ebb40a66a62
+      APK_ADI: PS5-Turkce-Altyazi-Telefon.apk
+    steps:
+      - name: Bu repoyu al
+        uses: actions/checkout@v4
+
+      - name: Momiji kaynağını indir
+        run: |
+          git init -q momiji
+          cd momiji
+          git remote add origin "$MOMIJI_REPO"
+          git fetch -q --depth 1 origin "$MOMIJI_SURUM"
+          git checkout -q FETCH_HEAD
+          git submodule update --init --recursive --depth 1 \
+            third-party/nanopb third-party/jerasure third-party/gf-complete third-party/curl \
+            third-party/mbedtls third-party/json-c third-party/miniupnp android/app/src/main/cpp/oboe
+
+      - name: Türkçe altyazı değişikliklerini uygula
+        run: |
+          cp -rv degisiklikler/. momiji/ | sed 's/^/  /'
+          cd momiji && git status --short
+
+      - name: Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Gradle önbelleği
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ hashFiles('degisiklikler/android/app/build.gradle') }}-${{ env.MOMIJI_SURUM }}
+          restore-keys: gradle-
+
+      - name: Android NDK ve CMake
+        run: |
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKM" --licenses > /dev/null || true
+          "$SDKM" --install "ndk;26.1.10909125" "cmake;3.22.1" "platforms;android-36" > /dev/null
+
+      - name: İmza ayarı
+        run: |
+          {
+            echo "sdk.dir=$ANDROID_HOME"
+            echo "chiakiKeystore=$GITHUB_WORKSPACE/imza/anahtar.jks"
+            echo "chiakiKeystorePW=ps5altyazi"
+            echo "chiakiKeyAlias=altyazi"
+            echo "chiakiKeyPW=ps5altyazi"
+          } > momiji/android/local.properties
+          echo "org.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g" >> momiji/android/gradle.properties
+
+      - name: Derle
+        working-directory: momiji/android
+        run: |
+          set -o pipefail
+          ./gradlew --no-daemon --stacktrace assembleFdroidRelease 2>&1 | tee "$RUNNER_TEMP/derleme.log"
+
+      - name: APK'yı hazırla
+        run: |
+          APK=$(ls momiji/android/app/build/outputs/apk/fdroid/release/*.apk | head -1)
+          cp "$APK" "$APK_ADI"
+          ls -la "$APK_ADI"
+
+      - name: APK'yı yayınla
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: surum-${{ github.run_number }}
+          name: PS5 Türkçe Altyazı (telefon) – sürüm ${{ github.run_number }}
+          body: |
+            Telefona kurulacak dosya: **${{ env.APK_ADI }}** (aşağıda, "Assets" altında).
+            Kurulum ve kullanım için repodaki README'ye bakın.
+          files: ${{ env.APK_ADI }}
+          make_latest: true
+
+      - name: Derleme günlüğünü sakla
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: derleme-gunlugu
+          path: ${{ runner.temp }}/derleme.log
+          if-no-files-found: ignore
