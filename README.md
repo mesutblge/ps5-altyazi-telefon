@@ -6,18 +6,22 @@ görev yazılarını okur ("Follow the cop.", "Get back in the car." gibi) ve Go
 
 ## İki kullanım şekli
 
-| | Oyunun üstüne (kablo) – **varsayılan** | Telefon ekranında |
+| | Oyunun üstüne (kablo) | Telefon ekranında |
 | --- | --- | --- |
 | Oyun nereden gelir | Telefondan, USB-C → HDMI adaptörle TV'ye | PS5'in kendi HDMI kablosuyla TV'ye |
 | Türkçe nerede | TV'de, İngilizcenin **tam üstünde** (İngilizce görünmez) | Telefonun ekranında, büyük yazıyla |
 | Ses | Telefondan kabloyla TV'ye | TV'den (telefonda kısık) |
 | Görüntü | Remote Play kalitesi (1080p), çok az gecikme | PS5'in kendi görüntüsü, gecikme yok |
 
-Mod istendiği an değiştirilebilir: ekrana **uzun bas** → *Türkçe nerede*.
+Uygulama hangisini kullanacağını **kendisi seçer** (*Otomatik*): telefon kabloyla (ya da DeX / ekran
+yansıtmayla) TV'ye bağlıysa oyunun üstüne yazar, değilse telefon ekranında gösterir. Kablo takılıp
+çıkarılınca kendiliğinden geçer. Elle seçmek için: ekrana iki kez dokun → **Türkçe altyazı** → *Türkçe nerede*.
 
 ## Gerekenler
 
 - 64 bit bir Android telefon (Samsung Galaxy S23 FE için hazırlandı; Android 7 ve üstü).
+- **İkinci (ücretsiz) bir PSN hesabı.** Telefon PS5'e bu hesapla bağlanıp sadece izler, sen oyunu kendi
+  hesabınla kolla oynarsın. Aynı hesap kullanılırsa PS5 kolu kilitler, kola dokununca bağlantı kopar.
 - PS5 ile telefon **aynı ev ağında**. Wi-Fi 5 GHz önerilir; PS5 modeme kabloyla bağlıysa daha iyi.
 - Çeviri için telefonda internet.
 - Kablo modu için: **şarj girişli (PD) USB-C → HDMI adaptör** ve telefonun şarj aleti. Şarj girişi
@@ -43,14 +47,21 @@ Mod istendiği an değiştirilebilir: ekrana **uzun bas** → *Türkçe nerede*.
    Modunda Kullanılabilir Özellikler** → *İnternete Bağlı Kal* ve *PS5'in Ağ Üzerinden Açılmasını
    Etkinleştir*.
 
-## 3. Uygulamayı PS5'e bağlama (bir kez)
+## 3. İkinci PSN hesabı ve uygulamayı PS5'e bağlama (bir kez)
 
-1. **PS5 Türkçe Altyazı** uygulamasını aç. PS5 listede çıkar; çıkmazsa *Ağımda ara*'ya bas.
-2. PS5'e dokun, kayıt ekranı açılır:
-   - **Sony ile giriş yap**'a bas, PlayStation hesabınla giriş yap. "redirect" yazan sayfa açılınca
-     tarayıcıdaki **yaprak** düğmesine dokun; Hesap Kimliği kendiliğinden dolar.
-   - PS5'te **Ayarlar → Sistem → Uzaktan Oynatma → Cihazı Bağla (Link Device)**'ya gir. Ekranda çıkan
-     **8 haneli kodu** uygulamaya yaz ve **Kaydet**'e bas.
+1. Farklı bir e-posta adresiyle ücretsiz yeni bir **PSN hesabı** aç (PlayStation sitesinde *Hesap oluştur*).
+   Her e-postayla tek hesap açılabilir.
+2. PS5'te ana ekranın sağ üstündeki **profil resmi → Kullanıcı Değiştir → Kullanıcı Ekle** → ikinci
+   hesapla oturum aç (PSN hesabıyla girilmeli, sadece yerel kullanıcı yetmez).
+3. PS5 **bu yeni kullanıcıdayken**: Ayarlar → Sistem → Uzaktan Oynatma → **Uzaktan Oynatmayı Etkinleştir**'i
+   aç. Aynı yerde **Bağlantı Durumunu Gizle**'yi de aç (TV'de "bağlandı" yazısı çıkmasın).
+4. Telefonda **PS5 Türkçe Altyazı**'yı aç. PS5 listede çıkar; çıkmazsa *Ağımda ara*'ya bas. PS5'e dokun:
+   - **Sony ile giriş yap**'a bas ve **ikinci hesapla** giriş yap (ana hesapla değil!). "redirect" yazan
+     sayfa açılınca tarayıcıdaki **yaprak** düğmesine dokun; Hesap Kimliği kendiliğinden dolar.
+   - PS5'te (yeni kullanıcı açıkken) **Ayarlar → Sistem → Uzaktan Oynatma → Cihazı Bağla (Link Device)**.
+     Ekranda çıkan **8 haneli kodu** uygulamaya yaz ve **Kaydet**'e bas. Kod 5 dakika geçerli.
+5. PS5'te **kendi ana kullanıcına geri dön** ve oyununu aç. Telefon bundan sonra her seferinde ikinci
+   hesapla bağlanır, sadece izler.
 
 ## 4. Oynarken
 
@@ -62,11 +73,14 @@ Mod istendiği an değiştirilebilir: ekrana **uzun bas** → *Türkçe nerede*.
 3. Uygulamada PS5'e dokun. Oyun TV'ye gelir, ses de TV'den çıkar.
 4. Kol (DualSense) **PS5'e bağlı kalsın**, oyunu her zamanki gibi oyna.
 
-**Telefon ekranı modu:**
+**Telefon ekranı modu (kablo yokken kendiliğinden bu açılır):**
 
-1. TV'de PS5'in girişi açık, oyunu normal oyna.
-2. Uygulamada PS5'e bağlan, ekrana uzun bas → *Türkçe nerede* → **Telefon ekranında**.
-3. Telefonu şarja takıp TV'nin önüne/altına koy. Sağ üstteki **A− / A+** ile yazı boyunu ayarla.
+1. TV'de PS5'in girişi açık, oyunu her zamanki gibi kendi kullanıcınla oyna.
+2. Telefonda uygulamayı açıp PS5'e dokun. Telefon simsiyah bir ekrana geçer; oyunda biri konuşunca
+   Türkçesi büyük beyaz yazıyla, görev yazısı ("Polisi takip et.") sarıyla çıkar. Türkçe, İngilizceden
+   yarım-bir saniye sonra gelir. Oyunun sesi telefonda kısıktır, ses TV'den gelir.
+3. Telefonu şarja takıp TV'nin önüne/altına koy (ekran kendiliğinden kapanmaz). Sağ üstteki
+   **A− / A+** ile yazı boyunu ayarla.
 
 **Ayarlar:** Yayın açıkken ekrana **iki kez dokun**, sağ üstte **Türkçe altyazı** düğmesi çıkar (DeX'te fareyi
 oynatınca da çıkar). Ekrana **uzun basmak** da aynı menüyü açar. Kablo modunda yazı boyu ve kutuların yeri
