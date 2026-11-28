@@ -45,6 +45,29 @@ class AltyaziMotoru(
 		private const val BEKLE_MS = 500L
 		private const val DURUM_ARALIGI_MS = 2000L
 		private const val BEKCI_MS = 3000L
+
+		/** Karenin okunan alt şeridi, piksel: x0, y0, x1, y1 */
+		fun seritKutusu(genislik: Int, yukseklik: Int): IntArray
+		{
+			val bant = AltyaziSecici.BANT
+			return intArrayOf((bant[0] * genislik).roundToInt(), (bant[1] * yukseklik).roundToInt(),
+				(bant[2] * genislik).roundToInt(), (bant[3] * yukseklik).roundToInt().coerceAtMost(yukseklik))
+		}
+
+		/** Şerit resmini okur: kelime kelime metin ve kutuları (şeridin içinde piksel) */
+		fun seridiOku(tanima: TextRecognizer, serit: Bitmap): List<OcrParca>
+		{
+			val metin = Tasks.await(tanima.process(InputImage.fromBitmap(serit, 0)), 5, TimeUnit.SECONDS)
+			val parcalar = ArrayList<OcrParca>()
+			for(blok in metin.textBlocks)
+				for(satir in blok.lines)
+					for(e in satir.elements)
+					{
+						val r = e.boundingBox ?: continue
+						parcalar.add(OcrParca(e.text, Kutu(r.left.toFloat(), r.top.toFloat(), r.right.toFloat(), r.bottom.toFloat()), e.confidence))
+					}
+			return parcalar
+		}
 	}
 
 	private val okumaIsi = HandlerThread("altyazi-okuma").also { it.start() }
@@ -213,11 +236,7 @@ class AltyaziMotoru(
 	{
 		val g = tam.width
 		val y = tam.height
-		val bant = AltyaziSecici.BANT
-		val x0 = (bant[0] * g).roundToInt()
-		val y0 = (bant[1] * y).roundToInt()
-		val x1 = (bant[2] * g).roundToInt()
-		val y1 = (bant[3] * y).roundToInt().coerceAtMost(y)
+		val (x0, y0, x1, y1) = seritKutusu(g, y)
 		val sg = x1 - x0
 		val sy = y1 - y0
 		var s = serit
@@ -229,15 +248,7 @@ class AltyaziMotoru(
 		Canvas(s).drawBitmap(tam, Rect(x0, y0, x1, y1), Rect(0, 0, sg, sy), null)
 
 		val ocr = tanima ?: TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS).also { tanima = it }
-		val metin = Tasks.await(ocr.process(InputImage.fromBitmap(s, 0)), 5, TimeUnit.SECONDS)
-		val parcalar = ArrayList<OcrParca>()
-		for(blok in metin.textBlocks)
-			for(satir in blok.lines)
-				for(e in satir.elements)
-				{
-					val r = e.boundingBox ?: continue
-					parcalar.add(OcrParca(e.text, Kutu(r.left.toFloat(), r.top.toFloat(), r.right.toFloat(), r.bottom.toFloat()), e.confidence))
-				}
+		val parcalar = seridiOku(ocr, s)
 
 		val sonuc = isleyici.kare(parcalar, Kutu(x0.toFloat(), y0.toFloat(), x1.toFloat(), y1.toFloat()),
 			g.toFloat(), y.toFloat(), SystemClock.uptimeMillis())
