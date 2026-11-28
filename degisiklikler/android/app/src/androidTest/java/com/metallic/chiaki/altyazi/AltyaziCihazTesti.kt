@@ -96,7 +96,8 @@ class AltyaziCihazTesti
 		val serit = Bitmap.createBitmap(kare, s[0], s[1], s[2] - s[0], s[3] - s[1])
 		val tanima = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
 		val parcalar = AltyaziMotoru.seridiOku(tanima, serit)
-		Log.i(TAG, "OCR: " + parcalar.joinToString(" | ") { "${it.metin} ${it.kutu} ${it.guven}" })
+		for(p in parcalar)
+			Log.i(TAG, "OCR: ${p.metin} ${p.kutu} güven ${p.guven}")
 		val isleyici = AltyaziIsleyici { "çeviri" }
 		val bant = Kutu(s[0].toFloat(), s[1].toFloat(), s[2].toFloat(), s[3].toFloat())
 		isleyici.kare(parcalar, bant, G.toFloat(), Y.toFloat(), 0L)
@@ -150,7 +151,7 @@ class AltyaziCihazTesti
 			motor?.kaynakAyarla(ekran.yuzey, G, Y)
 			motor?.baslat()
 		}
-		val tamam = geldi.await(60, TimeUnit.SECONDS)
+		val tamam = geldi.await(150, TimeUnit.SECONDS)
 		Log.i(TAG, "Uçtan uca sonuç ($tamam): ${son.get()}")
 
 		// Telefon paneli ve üstüne yazan katman bu yazılarla çizilebilmeli

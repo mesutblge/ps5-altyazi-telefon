@@ -14,7 +14,9 @@ import android.util.Log
 import android.view.PixelCopy
 import android.view.SurfaceView
 import com.google.android.gms.tasks.Tasks
+import com.google.android.gms.tasks.Task
 import com.google.mlkit.vision.common.InputImage
+import com.google.mlkit.vision.text.Text
 import com.google.mlkit.vision.text.TextRecognition
 import com.google.mlkit.vision.text.TextRecognizer
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
@@ -54,19 +56,24 @@ class AltyaziMotoru(
 				(bant[2] * genislik).roundToInt(), (bant[3] * yukseklik).roundToInt().coerceAtMost(yukseklik))
 		}
 
+		/** OCR'ın en uzun bekleneceği süre; ilk okumada model yüklenirken yavaş olabilir */
+		const val OCR_ZAMAN_ASIMI_SN = 20L
+
 		/** Şerit resmini okur: kelime kelime metin ve kutuları (şeridin içinde piksel) */
-		fun seridiOku(tanima: TextRecognizer, serit: Bitmap): List<OcrParca>
+		fun seridiOku(tanima: TextRecognizer, serit: Bitmap): List<OcrParca> =
+			parcalar(Tasks.await(tanima.process(InputImage.fromBitmap(serit, 0)), OCR_ZAMAN_ASIMI_SN, TimeUnit.SECONDS))
+
+		fun parcalar(metin: Text): List<OcrParca>
 		{
-			val metin = Tasks.await(tanima.process(InputImage.fromBitmap(serit, 0)), 5, TimeUnit.SECONDS)
-			val parcalar = ArrayList<OcrParca>()
+			val liste = ArrayList<OcrParca>()
 			for(blok in metin.textBlocks)
 				for(satir in blok.lines)
 					for(e in satir.elements)
 					{
 						val r = e.boundingBox ?: continue
-						parcalar.add(OcrParca(e.text, Kutu(r.left.toFloat(), r.top.toFloat(), r.right.toFloat(), r.bottom.toFloat()), e.confidence))
+						liste.add(OcrParca(e.text, Kutu(r.left.toFloat(), r.top.toFloat(), r.right.toFloat(), r.bottom.toFloat()), e.confidence))
 					}
-			return parcalar
+			return liste
 		}
 	}
 
@@ -85,6 +92,8 @@ class AltyaziMotoru(
 	@Volatile private var kapandi = false
 
 	// okuma iş parçacığının kendi durumu
+	/** Süresi dolmuş ama hâlâ çalışan OCR işi: bitmeden yenisi başlatılmaz, şerit resmine dokunulmaz */
+	private var suranOcr: Task<Text>? = null
 	private var kare: Bitmap? = null
 	private var serit: Bitmap? = null
 	private var sonImza: List<Any?>? = null
@@ -230,10 +239,19 @@ class AltyaziMotoru(
 		}
 		val gecen = SystemClock.uptimeMillis() - baslangic
 		handler.postDelayed(dongu, max(10L, ARALIK_MS - gecen))
+		// okuma uzun sürse de döngü ilerliyor: bekçi araya ikinci bir döngü sokmasın
+		sonAdim = SystemClock.uptimeMillis()
 	}
 
 	private fun isle(tam: Bitmap)
 	{
+		val onceki = suranOcr
+		if(onceki != null)
+		{
+			if(!onceki.isComplete)
+				return // telefon yavaş ya da model yükleniyor: bu kare atlanır
+			suranOcr = null
+		}
 		val g = tam.width
 		val y = tam.height
 		val (x0, y0, x1, y1) = seritKutusu(g, y)
@@ -248,9 +266,20 @@ class AltyaziMotoru(
 		Canvas(s).drawBitmap(tam, Rect(x0, y0, x1, y1), Rect(0, 0, sg, sy), null)
 
 		val ocr = tanima ?: TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS).also { tanima = it }
-		val parcalar = seridiOku(ocr, s)
+		val is_ = ocr.process(InputImage.fromBitmap(s, 0))
+		val metin = try
+		{
+			Tasks.await(is_, OCR_ZAMAN_ASIMI_SN, TimeUnit.SECONDS)
+		}
+		catch(e: java.util.concurrent.TimeoutException)
+		{
+			Log.w(TAG, "OCR $OCR_ZAMAN_ASIMI_SN sn'de bitmedi, bekleniyor")
+			suranOcr = is_
+			return
+		}
+		val okunan = parcalar(metin)
 
-		val sonuc = isleyici.kare(parcalar, Kutu(x0.toFloat(), y0.toFloat(), x1.toFloat(), y1.toFloat()),
+		val sonuc = isleyici.kare(okunan, Kutu(x0.toFloat(), y0.toFloat(), x1.toFloat(), y1.toFloat()),
 			g.toFloat(), y.toFloat(), SystemClock.uptimeMillis())
 		if(sonuc.cevrilecek.isNotEmpty())
 			cevirmen.iste(sonuc.cevrilecek) { _, _ ->
@@ -263,7 +292,7 @@ class AltyaziMotoru(
 		boyuKaydet()
 
 		okunanKare++
-		if(parcalar.isEmpty())
+		if(okunan.isEmpty())
 			bosKare++
 		val simdi = SystemClock.uptimeMillis()
 		if(simdi - sonDurumZamani >= DURUM_ARALIGI_MS)

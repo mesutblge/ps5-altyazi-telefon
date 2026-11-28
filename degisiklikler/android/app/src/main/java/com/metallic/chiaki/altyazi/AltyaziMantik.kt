@@ -38,7 +38,26 @@ class Satir(parcalar: List<OcrParca>)
 	val kutu: Kutu = this.parcalar.map { it.kutu }.reduce { a, b -> a.birlesim(b) }
 	val h: Float = this.parcalar.maxOf { it.kutu.h }
 	val metin: String = this.parcalar.joinToString(" ") { it.metin.trim() }.trim()
-	val guven: Float = this.parcalar.minOf { it.guven }
+	/**
+	 * Kelimelerin uzunluğuyla ağırlıklı ortalama güven. En düşüğü alınmaz: OCR "I", "a" gibi tek
+	 * harfli kelimelerde düşük güven verir, bütün cümle yüzünden atılmasın.
+	 */
+	val guven: Float = agirlikliGuven(this.parcalar.map { Pair(it.metin.trim().length, it.guven) })
+}
+
+/** (uzunluk, güven) çiftlerinin uzunlukla ağırlıklı ortalaması; güveni bilinmeyenler (0) sayılmaz */
+fun agirlikliGuven(degerler: List<Pair<Int, Float>>): Float
+{
+	var toplam = 0f
+	var agirlik = 0
+	for((uzunluk, guven) in degerler)
+	{
+		if(guven <= 0f || uzunluk <= 0)
+			continue
+		toplam += guven * uzunluk
+		agirlik += uzunluk
+	}
+	return if(agirlik == 0) 0f else toplam / agirlik
 }
 
 /** Alt alta devam eden satırlar: bir altyazı repliği ya da görev yazısı */
@@ -185,8 +204,8 @@ object AltyaziSecici
 				hedef.satirH = (hedef.satirH * hedef.satirSayisi + s.h) / n
 				hedef.satirSayisi = n
 				hedef.kutu = hedef.kutu.birlesim(s.kutu)
+				hedef.guven = agirlikliGuven(listOf(Pair(hedef.metin.length, hedef.guven), Pair(s.metin.length, s.guven)))
 				hedef.metin = "${hedef.metin} ${s.metin}".trim()
-				hedef.guven = min(hedef.guven, s.guven)
 			}
 		}
 		return bloklar
