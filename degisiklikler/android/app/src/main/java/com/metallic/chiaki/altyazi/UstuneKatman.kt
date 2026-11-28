@@ -31,6 +31,17 @@ class UstuneKatman(context: Context, private val ayarlar: AltyaziAyarlari): View
 	}
 
 	private var liste: List<Gosterim> = emptyList()
+	/** Sol üst köşede kısa süre görünen uyarı (çeviri/okuma sorunu), yoksa null */
+	private var uyari: String? = null
+	private val uyariSil = Runnable {
+		uyari = null
+		invalidate()
+	}
+	private val uyariYazisi = TextPaint(Paint.ANTI_ALIAS_FLAG).also {
+		it.color = 0xFFFFD54A.toInt()
+		it.typeface = Typeface.create("sans-serif", Typeface.NORMAL)
+	}
+	private val uyariZemini = Paint().also { it.color = 0xCC000000.toInt() }
 	private val zemin = Paint().also {
 		it.color = Color.BLACK
 		it.style = Paint.Style.FILL
@@ -46,6 +57,17 @@ class UstuneKatman(context: Context, private val ayarlar: AltyaziAyarlari): View
 		isClickable = false
 		isFocusable = false
 		importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
+	}
+
+	/** Motorun durum bilgisi: sadece sorun bildirenler köşede birkaç saniye görünür */
+	fun durum(bilgi: String)
+	{
+		if(!(bilgi.contains("yapılamadı") || bilgi.contains("hatası")))
+			return
+		uyari = "Türkçe altyazı: $bilgi"
+		removeCallbacks(uyariSil)
+		postDelayed(uyariSil, 6000)
+		invalidate()
 	}
 
 	fun goster(yeni: List<Gosterim>)
@@ -101,6 +123,13 @@ class UstuneKatman(context: Context, private val ayarlar: AltyaziAyarlari): View
 		val y = height.toFloat()
 		if(g <= 0f || y <= 0f)
 			return
+		uyari?.let { u ->
+			uyariYazisi.textSize = (0.022f * y).coerceAtLeast(12f)
+			val w = uyariYazisi.measureText(u)
+			val p = 0.4f * uyariYazisi.textSize
+			canvas.drawRect(0.01f * g, 0.015f * y, 0.01f * g + w + 2 * p, 0.015f * y + uyariYazisi.textSize + 2 * p, uyariZemini)
+			canvas.drawText(u, 0.01f * g + p, 0.015f * y + p + uyariYazisi.textSize * 0.85f, uyariYazisi)
+		}
 		val kaydirma = ayarlar.ustuneKaydirma * y
 		val carpan = ayarlar.ustuneCarpan
 		for(o in liste)

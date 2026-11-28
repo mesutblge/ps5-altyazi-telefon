@@ -164,7 +164,7 @@ class StreamActivity : AppCompatActivity(), View.OnSystemUiVisibilityChangeListe
 		setupVideoOutput()
 
 		// Türkçe altyazı: telefon ekranı paneli ipuçlarının ve menünün altına, üstüne yazan katman videonun üstüne
-		altyazi = AltyaziKontrol(this, binding.root, binding.aspectRatioLayout,
+		altyazi = AltyaziKontrol(this, binding.root, binding.aspectRatioLayout, binding.overlay,
 			binding.root.indexOfChild(binding.hintTextView),
 			{ kapali -> viewModel.session.audioMuted = kapali },
 			{ hideSystemUI() })

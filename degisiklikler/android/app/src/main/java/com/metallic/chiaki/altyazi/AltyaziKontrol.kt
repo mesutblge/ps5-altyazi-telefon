@@ -2,11 +2,15 @@
 
 package com.metallic.chiaki.altyazi
 
+import android.graphics.drawable.GradientDrawable
+import android.util.TypedValue
 import android.view.SurfaceView
 import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
+import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import androidx.constraintlayout.widget.ConstraintLayout
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.metallic.chiaki.altyazi.AltyaziAyarlari.Mod
 
@@ -17,6 +21,7 @@ import com.metallic.chiaki.altyazi.AltyaziAyarlari.Mod
  * @param kok yayın ekranının kök görünümü; panel [panelSirasi] sırasına eklenir (ipuçlarının ve
  *   menünün altına, yayının ve dokunmatik kontrollerin üstüne)
  * @param videoKatmani videonun durduğu, video ile aynı boydaki görünüm; üstüne yazan katman buraya eklenir
+ * @param ustCubuk çift dokununca (DeX'te fare oynayınca) görünen kontrol katmanı; "Türkçe altyazı" düğmesi buraya eklenir
  * @param sesKis oyunun sesini telefonda kıs (true) ya da aç
  * @param menuKapandi menü kapanınca (tam ekranı geri getirmek için)
  */
@@ -24,6 +29,7 @@ class AltyaziKontrol(
 	private val activity: AppCompatActivity,
 	kok: FrameLayout,
 	videoKatmani: FrameLayout,
+	ustCubuk: ConstraintLayout,
 	panelSirasi: Int,
 	private val sesKis: (Boolean) -> Unit,
 	private val menuKapandi: () -> Unit
@@ -41,6 +47,13 @@ class AltyaziKontrol(
 		val tam = ViewGroup.LayoutParams.MATCH_PARENT
 		kok.addView(panel, panelSirasi.coerceIn(0, kok.childCount), FrameLayout.LayoutParams(tam, tam))
 		videoKatmani.addView(katman, FrameLayout.LayoutParams(tam, tam))
+		ustCubuk.addView(menuDugmesi(), ConstraintLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).also {
+			val dp = activity.resources.displayMetrics.density
+			it.topToTop = ConstraintLayout.LayoutParams.PARENT_ID
+			it.endToEnd = ConstraintLayout.LayoutParams.PARENT_ID
+			it.topMargin = (12 * dp).toInt()
+			it.marginEnd = (12 * dp).toInt()
+		})
 		moduUygula()
 	}
 
@@ -50,7 +63,26 @@ class AltyaziKontrol(
 		katman.goster(liste)
 	}
 
-	private fun durumYaz(bilgi: String) = panel.durumYaz(bilgi)
+	private fun durumYaz(bilgi: String)
+	{
+		panel.durumYaz(bilgi)
+		katman.durum(bilgi)
+	}
+
+	private fun menuDugmesi() = TextView(activity).also {
+		val dp = activity.resources.displayMetrics.density
+		it.text = "Türkçe altyazı"
+		it.setTextColor(0xFFFFFFFF.toInt())
+		it.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
+		it.setPadding((14 * dp).toInt(), (8 * dp).toInt(), (14 * dp).toInt(), (8 * dp).toInt())
+		it.background = GradientDrawable().also { d ->
+			d.cornerRadius = 10 * dp
+			d.setColor(0xCC202020.toInt())
+		}
+		it.isClickable = true
+		it.isFocusable = true
+		it.setOnClickListener { menuyuAc() }
+	}
 
 	/** Görüntünün geldiği görünüm (normal ya da gölgelendiricili) ve videonun boyu */
 	fun kaynakAyarla(view: SurfaceView, genislik: Int, yukseklik: Int) = motor.kaynakAyarla(view, genislik, yukseklik)
