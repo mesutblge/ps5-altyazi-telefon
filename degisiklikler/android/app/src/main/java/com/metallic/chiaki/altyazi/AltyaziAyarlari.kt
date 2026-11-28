@@ -9,6 +9,8 @@ class AltyaziAyarlari(context: Context)
 {
 	enum class Mod
 	{
+		/** Telefon TV'ye bağlıyken (kablo, DeX, ekran yansıtma) oyunun üstüne, değilken telefon ekranına */
+		OTOMATIK,
 		/** Oyun TV'de (PS5'in kendi HDMI'ı); Türkçe altyazı telefonun ekranında, büyük yazıyla */
 		TELEFON,
 		/** Oyun telefondan TV'ye (USB-C–HDMI kablo / DeX); Türkçe, İngilizcenin tam üstüne yazılır */
@@ -28,7 +30,7 @@ class AltyaziAyarlari(context: Context)
 	private val sp = context.getSharedPreferences("turkce_altyazi", Context.MODE_PRIVATE)
 
 	var mod: Mod
-		get() = Mod.values().firstOrNull { it.name == sp.getString("mod", null) } ?: Mod.USTUNE
+		get() = Mod.values().firstOrNull { it.name == sp.getString("mod", null) } ?: Mod.OTOMATIK
 		set(value) = sp.edit().putString("mod", value.name).apply()
 
 	/** Telefon ekranı modunda yazı boyu (sp) */
