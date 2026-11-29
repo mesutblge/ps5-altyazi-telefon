@@ -40,6 +40,11 @@ yansıtmayla) TV'ye bağlıysa oyunun üstüne yazar, değilse telefon ekranınd
    - Play Protect uyarı verirse **Ayrıntılar → Yine de yükle**.
 3. Güncelleme çıkınca aynı linkten indirip üstüne kurman yeterli; ayarlar ve kayıt silinmez.
 
+> **Uygulama kurulumu kendisi anlatır:** İlk açılışta adım adım bir **kurulum rehberi** çıkar. Her adımda
+> ne yapılacağını yazar (oyunda altyazıyı açmak, ikinci PSN hesabı, PS5 ayarları, telefonu kaydetmek);
+> yapınca **Yaptım**'a basılır. Takılınca *Nasıl yapılır?* yardımını açar. Rehber sonradan ana ekranın sağ
+> üstündeki **⋮ → Kurulum rehberi**'nden tekrar açılabilir. Aşağıdaki 2. ve 3. bölüm rehberdekilerin aynısı.
+
 ## 2. PS5 ayarı (bir kez)
 
 1. PS5'te **Ayarlar → Sistem → Uzaktan Oynatma → Uzaktan Oynatmayı Etkinleştir**'i aç.
