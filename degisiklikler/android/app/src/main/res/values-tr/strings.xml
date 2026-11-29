@@ -48,7 +48,7 @@
     <string name="regist_pin_instructions_ps4_before">PS4\'te şuraya git:</string>
     <string name="regist_pin_instructions_ps4_navigation">Ayarlar → Uzaktan Oynatma Bağlantı Ayarları → Cihaz Ekle</string>
     <string name="regist_pin_instructions_ps5_before">PS5\'te şuraya git:</string>
-    <string name="regist_pin_instructions_ps5_navigation">Ayarlar → Sistem → Uzaktan Oynatma → Cihazı Bağla (Link Device)</string>
+    <string name="regist_pin_instructions_ps5_navigation">Ayarlar → Sistem → Uzaktan Oynatma → Cihazı Bağla (PS5 ikinci kullanıcıdayken)</string>
     <string name="regist_pin_instructions_after">ve orada görünen 8 haneli kodu gir.</string>
     <string name="regist_running_title">Kaydediliyor…</string>
     <string name="regist_running_info">Bu bitene kadar kod konsolun ekranında kalsın.</string>
@@ -66,8 +66,8 @@
     <string name="regist_step_console">Konsolun</string>
     <string name="regist_step_account">PlayStation hesabın</string>
     <string name="regist_step_pin">Bağlantı kodu</string>
-    <string name="regist_account_info">Kayıt için PSN Hesap Kimliğin (Account ID) gerekiyor. Uygulama onu senin için bulabilir:</string>
-    <string name="regist_guide_sign_in">Sony hesabınla giriş yap. Geçiş anahtarları ve kayıtlı şifreler her zamanki gibi çalışır.</string>
+    <string name="regist_account_info">Kayıt için PSN Hesap Kimliği gerekiyor. İKİNCİ hesabınla giriş yap (ana hesabınla değil); uygulama kimliği kendisi bulur:</string>
+    <string name="regist_guide_sign_in">İKİNCİ Sony hesabınla giriş yap (ana hesabınla değil). Geçiş anahtarları ve kayıtlı şifreler her zamanki gibi çalışır.</string>
     <string name="regist_guide_redirect">Sadece “redirect” yazan bir sayfa açılır.</string>
     <string name="regist_guide_leaf">Tarayıcıda bu yaprak düğmesine dokun. Uygulama Hesap Kimliğini kendisi doldurur.</string>
     <string name="psn_sign_in_reminder">Giriş yaptıktan sonra “redirect” sayfasında yaprak düğmesine dokun.</string>

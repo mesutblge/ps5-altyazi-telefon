@@ -63,6 +63,16 @@ class AltyaziAyarlari(context: Context)
 		get() = sp.getFloat("ortak_boy", 0f).takeIf { it > 0f }
 		set(value) = sp.edit().putFloat("ortak_boy", value ?: 0f).apply()
 
+	/** Kurulum rehberi bir kez sonuna kadar gösterildi ya da kapatıldı (sonra menüden açılır) */
+	var kurulumGosterildi: Boolean
+		get() = sp.getBoolean("kurulum_gosterildi", false)
+		set(value) = sp.edit().putBoolean("kurulum_gosterildi", value).apply()
+
+	/** Rehberde kalınan adım (tarayıcıya gidip dönünce kaldığı yerden devam etsin) */
+	var kurulumAdimi: Int
+		get() = sp.getInt("kurulum_adimi", 0)
+		set(value) = sp.edit().putInt("kurulum_adimi", value).apply()
+
 	/** İlk açılışta kısa kullanım bilgisi bir kez gösterilir */
 	var bilgiGosterildi: Boolean
 		get() = sp.getBoolean("bilgi_gosterildi", false)

@@ -13,6 +13,7 @@ import android.util.Log
 import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
+import android.widget.TextView
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -130,6 +131,36 @@ class AltyaziCihazTesti
 		cevirmen.kapat()
 		assertTrue("çeviri gelmedi: ${cevirmen.sonHata}", geldi)
 		assertTrue("çeviri boş ya da aynı: $sonuc", !sonuc.isNullOrBlank() && sonuc != GOREV)
+	}
+
+	/** Görünüm ağacında bu yazılı, tıklanabilir düğmeyi bulur */
+	private fun dugmeBul(v: View, yazi: String): View?
+	{
+		if(v is TextView && v.isClickable && v.isShown && v.text.toString() == yazi)
+			return v
+		if(v is ViewGroup)
+			for(i in 0 until v.childCount)
+				dugmeBul(v.getChildAt(i), yazi)?.let { return it }
+		return null
+	}
+
+	@Test
+	fun kurulumRehberi()
+	{
+		baglam.getSharedPreferences("turkce_altyazi", 0).edit().clear().commit()
+		val senaryo = ActivityScenario.launch(KurulumRehberi::class.java)
+		for(yazi in listOf("Başlayalım", "Yaptım", "Var, devam", "Yaptım", "Yaptım", "Anladım"))
+		{
+			senaryo.onActivity { ekran ->
+				val d = dugmeBul(ekran.window.decorView, yazi) ?: throw AssertionError("'$yazi' düğmesi bulunamadı")
+				d.performClick()
+			}
+			Log.i(TAG, "Rehber: '$yazi' basıldı")
+		}
+		senaryo.onActivity { ekran ->
+			assertTrue("son adım gelmedi", dugmeBul(ekran.window.decorView, "Kayda başla") != null)
+		}
+		senaryo.close()
 	}
 
 	@Test
