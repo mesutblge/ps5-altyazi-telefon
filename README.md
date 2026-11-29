@@ -4,6 +4,9 @@ PS5 oyunlarındaki İngilizce altyazıyı **Türkçeye çevirip gösteren** Andr
 gerekmez. Telefon PS5'e Uzaktan Oynatma (Remote Play) ile bağlanır, ekrandaki İngilizce altyazıyı ve
 görev yazılarını okur ("Follow the cop.", "Get back in the car." gibi) ve Google ile Türkçeye çevirir.
 
+**Android telefonların çoğunda çalışır**, belirli bir markaya ya da modele özel değildir. Ayrıntısı
+aşağıda: [Hangi telefonlarda çalışır?](#hangi-telefonlarda-çalışır) iPhone'a kurulmaz.
+
 ## İki kullanım şekli
 
 | | Oyunun üstüne (kablo) | Telefon ekranında |
@@ -17,15 +20,29 @@ Uygulama hangisini kullanacağını **kendisi seçer** (*Otomatik*): telefon kab
 yansıtmayla) TV'ye bağlıysa oyunun üstüne yazar, değilse telefon ekranında gösterir. Kablo takılıp
 çıkarılınca kendiliğinden geçer. Elle seçmek için: ekrana iki kez dokun → **Türkçe altyazı** → *Türkçe nerede*.
 
+## Hangi telefonlarda çalışır?
+
+| | |
+| --- | --- |
+| **Android sürümü** | Android 7.0 ve üstü |
+| **İşlemci** | 64 bit. Son 7-8 yılda çıkan telefonların neredeyse hepsi böyle. Çok eski ya da çok ucuz 32 bit bir telefonda kurulum "uyumlu değil" hatası verir. |
+| **Telefon ekranı modu** | Bu şartları karşılayan **her** Android telefonda çalışır. Zayıf telefonlarda yazı biraz daha yavaş okunur, Türkçe biraz daha geç gelir. |
+| **Kablo modu** | Telefonun **USB-C'den görüntü çıkışı** (HDMI/DisplayPort) olmalı. Samsung'da DeX'i destekleyen modellerde var (S serisi, Note, Fold, Z Flip7 gibi); A serisinde çoğunlukla yok. Diğer markalarda modele göre değişir: internette "*model adı* USB-C HDMI çıkışı" diye aratarak öğrenebilirsin. |
+| **Görüntü çıkışı yoksa** | Kablosuz ekran yansıtma (Samsung'da *Smart View*, diğerlerinde *Ekran yansıtma* / *Yayınla*) da çalışır, uygulama bunu da kendisi algılar. Ama araya daha çok gecikme girer. |
+| **iPhone / iPad** | Desteklenmez (APK sadece Android'e kurulur). |
+
+Şimdiye kadar GitHub'daki sanal Android telefonda (Android 14) denendi; gerçek telefonlarla denendikçe
+bu bölüm güncellenecek.
+
 ## Gerekenler
 
-- 64 bit bir Android telefon (Samsung Galaxy S23 FE için hazırlandı; Android 7 ve üstü).
+- Android telefon (yukarıdaki şartlar).
 - **İkinci (ücretsiz) bir PSN hesabı.** Telefon PS5'e bu hesapla bağlanıp sadece izler, sen oyunu kendi
   hesabınla kolla oynarsın. Aynı hesap kullanılırsa PS5 kolu kilitler, kola dokununca bağlantı kopar.
 - PS5 ile telefon **aynı ev ağında**. Wi-Fi 5 GHz önerilir; PS5 modeme kabloyla bağlıysa daha iyi.
 - Çeviri için telefonda internet.
-- Kablo modu için: **şarj girişli (PD) USB-C → HDMI adaptör** ve telefonun şarj aleti. Şarj girişi
-  olmayan adaptörde telefon oynarken şarj olmaz, çabuk biter.
+- Kablo modu için (telefonun görüntü çıkışı varsa): **şarj girişli (PD) USB-C → HDMI adaptör** ve
+  telefonun şarj aleti. Şarj girişi olmayan adaptörde telefon oynarken şarj olmaz, çabuk biter.
 
 ## 1. Kurulum (telefonda)
 
@@ -33,11 +50,14 @@ yansıtmayla) TV'ye bağlıysa oyunun üstüne yazar, değilse telefon ekranınd
    **https://github.com/mesutblge/ps5-altyazi-telefon/releases/latest/download/PS5-Turkce-Altyazi-Telefon.apk**
    (ya da bu sayfada sağdaki **Releases** → en üstteki sürüm → `PS5-Turkce-Altyazi-Telefon.apk`).
    Chrome "bu dosya zararlı olabilir" derse **Yine de indir**'e bas.
-2. İnen dosyaya dokun (bildirimden ya da *Dosyalarım → İndirilenler*). "Bilinmeyen uygulamaları yükle" izni
-   sorarsa **Ayarlar → Bu kaynağa izin ver**'i aç, geri dönüp **Yükle**'ye bas.
-   - Samsung'un **Otomatik Engelleyici**'si (Auto Blocker) engellerse: *Ayarlar → Güvenlik ve gizlilik →
+2. İnen dosyaya dokun (bildirimden ya da *Dosyalar / Dosyalarım* uygulamasında *İndirilenler*'den).
+   "Bilinmeyen uygulamaları yükle" izni sorarsa **Ayarlar → Bu kaynağa izin ver**'i aç, geri dönüp
+   **Yükle**'ye bas. (Menü adları markaya göre biraz farklı olabilir, mantık aynı.)
+   - **Play Protect** uyarı verirse: **Ayrıntılar → Yine de yükle**.
+   - **Samsung:** *Otomatik Engelleyici* (Auto Blocker) engellerse *Ayarlar → Güvenlik ve gizlilik →
      Otomatik Engelleyici*'yi kapat. Kurduktan sonra tekrar açabilirsin.
-   - Play Protect uyarı verirse **Ayrıntılar → Yine de yükle**.
+   - **Xiaomi / Redmi / POCO** gibi bazı markalar ek bir güvenlik taraması ya da uyarısı gösterebilir;
+     kurmaya devam et seçeneğini seç.
 3. Güncelleme çıkınca aynı linkten indirip üstüne kurman yeterli; ayarlar ve kayıt silinmez.
 
 > **Uygulama kurulumu kendisi anlatır:** İlk açılışta adım adım bir **kurulum rehberi** çıkar. Her adımda
@@ -73,8 +93,8 @@ yansıtmayla) TV'ye bağlıysa oyunun üstüne yazar, değilse telefon ekranınd
 **Kablo modu (Türkçe TV'de, İngilizcenin üstünde):**
 
 1. Adaptörü telefona tak. HDMI kablosunu TV'ye, şarj aletini adaptörün USB-C girişine tak.
-2. Telefon **Samsung DeX** açmak isterse kabul et. DeX olmadan ekran yansıtma da çalışır ama oyun biraz
-   küçük görünür. TV'yi adaptörün takılı olduğu HDMI girişine al.
+2. TV'yi adaptörün takılı olduğu HDMI girişine al. Samsung'da telefon **DeX** açmak isterse kabul et
+   (oyun TV'yi tam kaplar). Diğer markalarda telefonun ekranı TV'ye yansır; oyun biraz küçük görünebilir.
 3. Uygulamada PS5'e dokun. Oyun TV'ye gelir, ses de TV'den çıkar.
 4. Kol (DualSense) **PS5'e bağlı kalsın**, oyunu her zamanki gibi oyna.
 
