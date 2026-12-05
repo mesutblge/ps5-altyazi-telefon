@@ -81,8 +81,9 @@ bu bölüm güncellenecek.
 3. PS5 **bu yeni kullanıcıdayken**: Ayarlar → Sistem → Uzaktan Oynatma → **Uzaktan Oynatmayı Etkinleştir**'i
    aç. Aynı yerde **Bağlantı Durumunu Gizle**'yi de aç (TV'de "bağlandı" yazısı çıkmasın).
 4. Telefonda **PS5 Türkçe Altyazı**'yı aç. PS5 listede çıkar; çıkmazsa *Ağımda ara*'ya bas. PS5'e dokun:
-   - **Sony ile giriş yap**'a bas ve **ikinci hesapla** giriş yap (ana hesapla değil!). "redirect" yazan
-     sayfa açılınca tarayıcıdaki **yaprak** düğmesine dokun; Hesap Kimliği kendiliğinden dolar.
+   - **Sony ile giriş yap**'a bas ve **ikinci hesapla** giriş yap (ana hesapla değil!). E-postana kod
+     gelirse onu yaz. Sonra sadece "redirect" yazan **beyaz bir sayfa** açılır: bu hata değil! En üstte,
+     adresin sağındaki **turuncu yaprak 🍁 simgesine** dokun; Hesap Kimliği kendiliğinden dolar.
    - PS5'te (yeni kullanıcı açıkken) **Ayarlar → Sistem → Uzaktan Oynatma → Cihazı Bağla (Link Device)**.
      Ekranda çıkan **8 haneli kodu** uygulamaya yaz ve **Kaydet**'e bas. Kod 5 dakika geçerli.
 5. PS5'te **kendi ana kullanıcına geri dön** ve oyununu aç. Telefon bundan sonra her seferinde ikinci

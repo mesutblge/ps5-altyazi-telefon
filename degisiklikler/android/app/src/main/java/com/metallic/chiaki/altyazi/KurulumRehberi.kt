@@ -236,8 +236,9 @@ class KurulumRehberi: AppCompatActivity()
 			"Telefonu PS5'e kaydet",
 			"Rehberi kapatınca ana ekrana döneceğiz. PS5 orada listede görünecek.\n\n" +
 				"1. PS5'e dokun, kayıt ekranı açılır.\n" +
-				"2. \"Sony ile giriş yap\"a bas ve İKİNCİ hesabınla gir (ana hesabınla değil!). \"redirect\" " +
-				"yazan sayfa açılınca tarayıcıdaki yaprak düğmesine dokun. Hesap bilgisi kendiliğinden dolar.\n" +
+				"2. \"Sony ile giriş yap\"a bas ve İKİNCİ hesabınla gir (ana hesabınla değil!). E-postana kod " +
+				"gelirse onu yaz. Sonra sadece \"redirect\" yazan beyaz bir sayfa açılır: bu hata değil! En üstte, " +
+				"adresin sağındaki turuncu yaprak 🍁 simgesine dokun. Hesap bilgisi kendiliğinden dolar.\n" +
 				"3. PS5'te (yeni kullanıcı hâlâ açıkken): Ayarlar → Sistem → Uzaktan Oynatma → Cihazı Bağla. " +
 				"Ekranda 8 haneli bir kod çıkar.\n" +
 				"4. Kodu telefona yaz ve Kaydet'e bas.",

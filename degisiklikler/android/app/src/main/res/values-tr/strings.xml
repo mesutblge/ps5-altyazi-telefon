@@ -68,9 +68,9 @@
     <string name="regist_step_pin">Bağlantı kodu</string>
     <string name="regist_account_info">Kayıt için PSN Hesap Kimliği gerekiyor. İKİNCİ hesabınla giriş yap (ana hesabınla değil); uygulama kimliği kendisi bulur:</string>
     <string name="regist_guide_sign_in">İKİNCİ Sony hesabınla giriş yap (ana hesabınla değil). Geçiş anahtarları ve kayıtlı şifreler her zamanki gibi çalışır.</string>
-    <string name="regist_guide_redirect">Sadece “redirect” yazan bir sayfa açılır.</string>
-    <string name="regist_guide_leaf">Tarayıcıda bu yaprak düğmesine dokun. Uygulama Hesap Kimliğini kendisi doldurur.</string>
-    <string name="psn_sign_in_reminder">Giriş yaptıktan sonra “redirect” sayfasında yaprak düğmesine dokun.</string>
+    <string name="regist_guide_redirect">Sadece “redirect” yazan beyaz bir sayfa açılır. Bu hata değil, doğru sayfa.</string>
+    <string name="regist_guide_leaf">O sayfada en üstte, adresin sağındaki bu turuncu yaprak simgesine dokun. Uygulama Hesap Kimliğini kendisi doldurur.</string>
+    <string name="psn_sign_in_reminder">Giriş yaptıktan sonra “redirect” yazan beyaz sayfa açılır (hata değil): en üstte adresin sağındaki turuncu yaprak simgesine dokun.</string>
     <string name="action_psn_sign_in">Sony ile giriş yap</string>
     <string name="psn_sign_in_info">Uygulama sadece Hesap Kimliğini okur, başka hiçbir şey saklamaz.</string>
     <string name="title_psn_sign_in">PlayStation Network girişi</string>
@@ -80,7 +80,7 @@
     <string name="psn_sign_in_done">Hesap Kimliği dolduruldu</string>
     <string name="action_try_again">Tekrar dene</string>
     <string name="action_psn_sign_in_finish">Uygulamada bitir</string>
-    <string name="psn_sign_in_not_finished">Önce giriş yap. Sonra “redirect” yazan sayfada yaprak düğmesine dokun.</string>
+    <string name="psn_sign_in_not_finished">Önce giriş yap. Sonra “redirect” yazan beyaz sayfada en üstteki turuncu yaprak simgesine dokun.</string>
     <string name="psn_sign_in_signing_in">Giriş yapılıyor…</string>
     <string name="action_not_now">Şimdi değil</string>
     <string name="connect_host_looking">%s aranıyor…</string>
