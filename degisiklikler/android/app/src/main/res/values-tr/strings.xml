@@ -127,4 +127,10 @@
     <string name="action_edit">Düzenle</string>
     <string name="action_save">Kaydet</string>
     <string name="action_rename_console">Yeniden adlandır</string>
+    <string name="help_not_allowed">Telefonun kaydedildiği hesapta (ikinci PSN hesabı) Uzaktan Oynatma kapalı. PS5\'te o ikinci kullanıcıya geç → Ayarlar → Sistem → Uzaktan Oynatma → Uzaktan Oynatmayı Etkinleştir\'i aç (açık görünüyorsa kapatıp tekrar aç), sonra yeniden bağlan. Olmazsa kaydı kaldırıp PS5 ikinci kullanıcıdayken baştan kaydet. Hesap 18 yaşından küçük doğum tarihiyle açıldıysa çocuk hesabıdır ve Uzaktan Oynatma kısıtlı olabilir.</string>
+    <string name="help_rp_version">Konsolun Uzaktan Oynatma sürümü tanınmadı. Konsolun sistem yazılımını güncelle, sonra yeniden bağlan.</string>
+    <string name="help_register_again">Konsol bu kaydı artık kabul etmiyor. Konsolu yeniden kaydet (konsolun menüsünde: PSN hesabını değiştir). PS5 ikinci kullanıcıdayken kaydetmeyi unutma.</string>
+    <string name="help_request_unknown">Konsol bağlantıyı kabul etmedi. Uzaktan Oynatma\'nın açık ve konsolun sistem yazılımının güncel olduğundan emin ol, sonra yeniden bağlan.</string>
+    <string name="help_psn_regist">Konsol PlayStation Network üzerinden bağlantıyı kabul etmedi. Konsolda, burada giriş yaptığın hesabın PSN\'e bağlı olduğundan ve Uzaktan Oynatma\'nın açık olduğundan emin ol.</string>
+    <string name="help_not_found_away">Evden uzakta mısın? Ayarlar → Evden uzakta oyna bölümünden PlayStation Network\'e giriş yap.</string>
 </resources>

@@ -223,10 +223,11 @@ class KurulumRehberi: AppCompatActivity()
 			listOf("Yaptım" to { git(UZAKTAN_OYNATMA) }))
 		UZAKTAN_OYNATMA -> Adim(
 			"Uzaktan Oynatmayı aç",
-			"PS5 yeni kullanıcıdayken:\n\n" +
+			"PS5 mutlaka YENİ (ikinci) kullanıcıdayken:\n\n" +
 				"Ayarlar → Sistem → Uzaktan Oynatma\n" +
-				"• \"Uzaktan Oynatmayı Etkinleştir\" → Açık\n" +
-				"• \"Bağlantı Durumunu Gizle\" → Açık (TV'de \"bağlandı\" yazısı çıkmasın)",
+				"• \"Uzaktan Oynatmayı Etkinleştir\" → Açık (zaten açık görünüyorsa bir kapatıp tekrar aç)\n" +
+				"• \"Bağlantı Durumunu Gizle\" → Açık (TV'de \"bağlandı\" yazısı çıkmasın)\n\n" +
+				"Bu adım ana kullanıcıda yapılırsa bağlanırken \"Remote Play isn't allowed for the account\" hatası çıkar.",
 			"• Bu ayar her kullanıcı için ayrı; yeni kullanıcıdayken açılmalı.\n" +
 				"• İstersen telefondan PS5'i uyandırabilmek için: Ayarlar → Sistem → Güç Tasarrufu → " +
 				"Dinlenme Modunda Kullanılabilir Özellikler → \"İnternete Bağlı Kal\" ve \"Ağ Üzerinden PS5'i " +

@@ -119,6 +119,11 @@ oynatınca da çıkar). Ekrana **uzun basmak** da aynı menüyü açar. Kablo mo
 - **"Çeviri yapılamadı" yazıyor:** Telefonun internetini kontrol et. Daha önce çevrilmiş yazılar
   internetsiz de gelir.
 - **Görüntü takılıyor:** Telefonu modeme yaklaştır, 5 GHz Wi-Fi'ye bağlan, PS5'i modeme kabloyla bağla.
+- **"Remote Play isn't allowed for the account…" (0x80108b12):** Telefonun kaydedildiği ikinci hesapta
+  Uzaktan Oynatma kapalı. PS5'te **ikinci kullanıcıya** geç → Ayarlar → Sistem → Uzaktan Oynatma →
+  *Uzaktan Oynatmayı Etkinleştir*'i aç (açık görünüyorsa kapatıp tekrar aç), sonra telefonda *Yeniden bağlan*.
+  Olmazsa kaydı kaldırıp PS5 ikinci kullanıcıdayken baştan kaydet. İkinci hesap 18 yaşından küçük doğum
+  tarihiyle açıldıysa çocuk hesabıdır, Uzaktan Oynatma kısıtlı olabilir.
 - **"Remote Play is in use" / konsol meşgul:** PS5'e başka bir cihazdan (bilgisayar, başka telefon)
   Uzaktan Oynatma açık; onu kapat.
 - **TV kendiliğinden PS5 girişine geçiyor:** TV'nin HDMI-CEC (cihaz kontrolü) özelliğinden olur; TV'yi
